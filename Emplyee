@@ -1,0 +1,98 @@
+#include <iostream>
+using namespace std;
+
+class Employee {
+private:
+    string* name;   
+    int id;
+    float salary;
+
+    static int count;
+    static string company;
+
+public:
+    Employee(string n, int i, float s) {
+        name = new string(n);
+        id = i;
+        salary = s;
+        count++;
+    }
+
+    Employee(const Employee& e) {
+        name = new string(*e.name); 
+        id = e.id;
+        salary = e.salary;
+        count++;
+    }
+
+    
+    ~Employee() {
+        delete name;
+        count--;
+    }
+
+    
+    void display() const {
+        cout << "\nCompany: " << company;
+        cout << "\nName: " << *name;
+        cout << "\nID: " << id;
+        cout << "\nSalary: " << salary << endl;
+    }
+
+    void updateSalary(float s) {
+        this->salary = s;
+    }
+
+    static void showCount() {
+        cout << "\nTotal Employees: " << count << endl;
+    }
+
+    
+    Employee giveBonus() {
+        Employee temp(*this);
+        temp.salary += 2000;
+        return temp;
+    }
+
+    void shallowCopyFrom(Employee& e) {
+        name = e.name; 
+        id = e.id;
+        salary = e.salary;
+    }
+};
+
+int Employee::count = 0;
+string Employee::company = "TechSolutions";
+
+int main() {
+    cout << "  Employee Management \n";
+
+    Employee e1("Roni", 101, 50000);
+    Employee e2("Ali", 102, 60000);
+
+    e1.display();
+    e2.display();
+
+    // Deep Copy Demo
+    Employee e3(e1); // deep copy
+    e1.updateSalary(70000); // modify original
+   
+    e1.display();
+    
+    e3.display();
+
+    Employee e4("Temp", 0, 0);
+    e4.shallowCopyFrom(e2); 
+    e2.updateSalary(80000); 
+   
+    e2.display();
+ 
+    e4.display();
+
+   
+    Employee::showCount();
+
+    cout << "\nProgram Ended Successfully.\n";
+    system("pause");
+    return 0;
+}
